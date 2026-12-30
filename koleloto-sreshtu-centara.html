@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Спирка Колелото — следващи автобуси по разписание</title>
+<style>body{font-family:Arial,sans-serif;background:#0b2a5b;color:#fff;margin:0;padding:16px}main{max-width:640px;margin:auto}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:26px;margin:28px 0 8px 54px}
+.sign{background:#fff;color:#0b2a5b;border-radius:16px;padding:10px 14px;text-align:center;font-weight:900;line-height:1.1;min-width:92px}
+.sign .arr{font-size:42px;line-height:1}
+.warn{background:#fff3cd;color:#664d03;border-radius:12px;padding:12px;font-weight:700;margin-top:18px}
+.row{background:#fff;color:#111;border-radius:16px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;gap:12px}
+.line{font-weight:900;font-size:20px}.min{font-weight:900;color:#0b5ed7;white-space:nowrap}small{color:#444}
+h2{margin-top:28px}</style></head>
+<body><main>
+<div class="head"><h1>Спирка „Колелото“</h1><div class="sign"><div class="arr">⬆</div>ЦЕНТЪР</div></div>
+<p class="warn">⚠️ По каченото разписание, НЕ на живо. Може да има промени. Излезте няколко минути по-рано.</p>
+<p id="now"></p><div id="list"></div>
+<p><small>Разписание: делник. Част от часовете са приблизителни. Добавено е средно забавяне общо +2 мин.</small></p>
+</main>
+<script>
+const data=[
+["1","към Етъра","03:50 04:31 04:56 05:41 06:21 06:43 07:03 07:23 17:24 18:03 18:23 20:13 21:41"],
+["7","към Ябълка","03:52 05:25 06:12 08:18 10:03 11:29 13:41 15:03 16:51 17:51 18:41 20:17 22:10"],
+["1","към Депо","04:18 05:28"],
+["7","към Колелото","04:38 06:28 09:32 11:02 12:32 14:42 16:02 17:52 18:52 19:52 21:18 22:58"],
+["31","към Инструмент","04:52 05:44 06:07 06:24 06:46 07:07 07:27 07:47 08:00 12:02 13:32 14:52 16:07 16:27 17:29 18:27 22:24"],
+["1","към Русевци","05:08 06:18 07:01 07:41 08:01 08:42 15:11 17:22 18:21 18:41 19:51 20:48 21:28 22:18"],
+["31","към Русевци","05:13 06:15 06:35 06:55 07:35 07:55 08:15 12:25 13:50 15:10 16:35 17:55 18:55 19:22 22:06"],
+["24","към Инструмент","05:47 08:28 09:08 15:58 16:38 17:28 19:58"],
+["11","към Войново","06:30 16:55 17:30"],
+["34","към Техномат","07:05 08:35 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:30 16:55 18:30 19:30"],
+["10","към Еловица","07:43 08:43 10:33 12:33 14:33 15:43"],
+["5","към Русевци","07:50 08:20 08:40 09:15 09:50 11:00 13:20 14:45 15:45 17:40 19:10 19:30"],
+["24","към Колелото","08:00 08:45 16:15 17:05 19:35"],
+["10","към Русевци","08:27 09:27 11:17 13:17 15:27 16:27"],
+["14","към Етъра","09:21 10:21 11:21 12:21 13:01 14:01 14:21 18:36 19:21 19:41 20:51"],
+["33","към Русевци","09:35 10:25 11:15 12:55 13:20 17:35 19:10 19:50 20:10 20:30"],
+["14","към Колелото","10:01 10:51 11:51 12:51 13:31 14:31 18:51 19:11 20:31"],
+["31","към Депо","22:45"]
+];
+const origins={"1|към Етъра":["Русевци",15],"7|към Ябълка":["Колелото",14],"1|към Депо":["Етъра",14],"7|към Колелото":["Ябълка",14],"31|към Инструмент":["Русевци",14],"1|към Русевци":["Етъра",14],"31|към Русевци":["Инструмент",14],"24|към Инструмент":["Колелото",14],"11|към Войново":["Хаджицонев мост",14],"34|към Техномат":["Колелото",0],"10|към Еловица":["Русевци",14],"5|към Русевци":["Колелото",0],"24|към Колелото":["Инструмент",14],"10|към Русевци":["Еловица",14],"14|към Етъра":["Колелото",14],"33|към Русевци":["Колелото",0],"14|към Колелото":["Етъра",14],"31|към Депо":["Инструмент",14]};
+function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
+function fmt(m){m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function render(){
+ const now=new Date();const cur=now.getHours()*60+now.getMinutes();
+ document.getElementById('now').textContent='Сега е '+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.';
+ let rows=[];
+ for(const [line,dir,times] of data){
+   for(const t of times.split(' ')){
+     const d=mins(t)-cur+2;
+     if(d>=0){const o=origins[line+'|'+dir]||['обръщалото',14];rows.push({line,dir,t,d,origin:o[0],dep:fmt(mins(t)-o[1])});}
+   }
+ }
+ rows.sort((a,b)=>a.d-b.d);
+ const toCenter=r=>/Русевци|Колелото|Депо/.test(r.dir);
+ const renderRows=list=>list.slice(0,20).map(r=>
+  `<div class="row"><div><span class="line">${r.line}</span> ${r.dir}<br><small>Тръгва от ${r.origin} в ${r.dep}<br>Очаквано на „Колелото“ около ${r.t}</small></div><div class="min">след около ${Math.round(r.d)} мин</div></div>`).join('');
+ document.getElementById('list').innerHTML=rows.length?
+  '<h2>Спирка „Колелото“ <span class="sign" style="display:inline-block;padding:6px 12px">⬆<br><small>ЦЕНТЪР</small></span></h2>'+renderRows(rows.filter(toCenter))+
+  '<h2>Спирка „Колелото“ <span class="sign" style="display:inline-block;padding:6px 12px">⬆<br><small>ЦЕНТЪР</small></span></h2>'+renderRows(rows.filter(r=>!toCenter(r)))
+  :'<div class="row">Днес вече няма автобуси по разписание от тази спирка.</div>';
+}
+render();setInterval(render,30000);
+</script></body></html>
