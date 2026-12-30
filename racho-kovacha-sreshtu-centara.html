@@ -9,7 +9,7 @@
 .line{font-weight:900;font-size:20px}.min{font-weight:900;color:#0b5ed7;white-space:nowrap}small{color:#444}
 h2{margin-top:28px}</style></head>
 <body><main>
-<div class="head"><h1>Спирка „Рачо Ковача“</h1><div class="sign"><div class="arr">⬇</div>ЦЕНТЪР</div></div>
+<div class="head"><h1>Спирка „Рачо Ковача“</h1><div class="sign"><div class="arr">⬆</div>ЦЕНТЪР</div></div>
 <p class="warn">⚠️ По каченото разписание, НЕ на живо. Може да има промени. Излезте няколко минути по-рано.</p>
 <p id="now"></p><div id="list"></div>
 <p><small>Разписание: делник. Част от часовете са приблизителни. Добавено е средно забавяне общо +2 мин.</small></p>
@@ -53,7 +53,7 @@ function render(){
  const renderRows=list=>list.slice(0,20).map(r=>
   `<div class="row"><div><span class="line">${r.line}</span> ${r.dir}<br><small>Тръгва от ${r.origin} в ${r.dep}<br>Очаквано на „Рачо Ковача“ около ${r.t}</small></div><div class="min">след около ${Math.round(r.d)} мин</div></div>`).join('');
  document.getElementById('list').innerHTML=rows.length?
-  '<h2>Спирка „Рачо Ковача“ <span class="sign" style="display:inline-block;padding:6px 12px">⬇<br><small>ЦЕНТЪР</small></span></h2>'+renderRows(rows.filter(toCenter))+
+  '<h2>Спирка „Рачо Ковача“ <span class="sign" style="display:inline-block;padding:6px 12px">⬆<br><small>ЦЕНТЪР</small></span></h2>'+renderRows(rows.filter(toCenter))+
   '<h2>Спирка „Рачо Ковача“ <span class="sign" style="display:inline-block;padding:6px 12px">⬆<br><small>ЦЕНТЪР</small></span></h2>'+renderRows(rows.filter(r=>!toCenter(r)))
   :'<div class="row">Днес вече няма автобуси по разписание от тази спирка.</div>';
 }
