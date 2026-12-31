@@ -19,11 +19,17 @@ input{width:100%;box-sizing:border-box;padding:16px;font-size:20px;border-radius
 <p class="source">Източник: Общински пътнически транспорт — Габрово<br>www.optgabrovo.eu</p>
 </main>
 <script>
-const stops=[["Шиваров мост", "shivarov-most", "сп. Шиваров мост"], ["Инструмент", "instrument", "сп. Инструмент"], ["Дядо Дянко", "blagoustroyavane", "сп. Дядо Дянко", "sreshtu"], ["Благоустрояване Дядо Дянко", "blagoustroyavane", "сп. Благоустрояване (Дядо Дянко)", "kam"]];
+const stops=[
+ ["Шиваров мост","shivarov-most","сп. Шиваров мост","сп. Шиваров мост"],
+ ["Инструмент","instrument","сп. Инструмент","сп. Инструмент"],
+ ["Благоустрояване Дядо Дянко","blagoustroyavane","сп. Благоустрояване (Дядо Дянко)","сп. Дядо Дянко"]
+];
 let dir='kam';
 function setDir(d){dir=d;document.getElementById('kam').classList.toggle('sel',d=='kam');document.getElementById('sreshtu').classList.toggle('sel',d=='sreshtu');render()}
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
- const found=q?stops.filter(([n,s,l,d])=>(!d||d==dir)&&n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,2):[];
- document.getElementById('results').innerHTML=found.map(([n,s,l])=>`<a href="${s}-${dir}-centara.html">${dir=='kam'?l+' -> Център':'Център -> '+l}</a>`).join('')||(q?'<p>Няма такава спирка още.</p>':'')}
+ const found=q?stops.filter(([n])=>n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
+ document.getElementById('results').innerHTML=found.map(([n,s,kam,sreshtu])=>
+  `<a href="${s}-kam-centara.html">${kam} -> Център</a><a href="${s}-sreshtu-centara.html">Център -> ${sreshtu}</a>`).join('')
+  ||(q?'<p>Няма такава спирка още.</p>':'')}
 setDir('kam');
 </script></body></html>
