@@ -16,7 +16,7 @@ input{width:100%;box-sizing:border-box;padding:16px;font-size:20px;border-radius
 <label>Въведи спирка и гледай посоката спрямо центъра на Габрово:</label>
 <input id="q" placeholder="Въведи спирка…" oninput="render()">
 <div id="results"></div>
-<p class="source">Източник: Общински пътнически транспорт — Габрово<br>www.optgabrovo.eu</p>
+<p class="source">Източници: Общински пътнически транспорт — Габрово<br><a href="http://www.optgabrovo.eu/">www.optgabrovo.eu</a>, <a href="https://www.gabrovo.bg/bg/page/75">gabrovo.bg</a></p>
 </main>
 <script>
 const stops=[
@@ -33,7 +33,8 @@ const stops=[
  ["Стадион Априлов","stadion-aprilov","ОПТ Габрово, сп. Стадион Априлов","ОПТ Габрово, сп. Стадион Априлов"],
  ["Зелена ливада","zelena-livada","ОПТ Габрово, сп. Зелена ливада","ОПТ Габрово, сп. Зелена ливада"],
  ["КАТ","kat","ОПТ Габрово, сп. КАТ","ОПТ Габрово, сп. КАТ"],
- ["Крушата","krushata","ОПТ Габрово, сп. Крушата","ОПТ Габрово, сп. Крушата"]
+ ["Крушата","krushata","ОПТ Габрово, сп. Крушата","ОПТ Габрово, сп. Крушата"],
+ ["Юрий Венелин","yuriy-venelin","ОПТ Габрово, сп. Юрий Венелин",""]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)||n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
