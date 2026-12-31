@@ -35,7 +35,10 @@ const stops=[
  ["КАТ","kat","сп. КАТ","сп. КАТ"],
  ["Крушата","krushata","сп. Крушата","сп. Крушата"],
  ["Юрий Венелин","yuriy-venelin","сп. Юрий Венелин",""],
- ["ПМГТ Ст.Караджа","pmgt-st-karadzha","сп. ПМГТ/ Ст.Караджа","сп. ПМГТ/ Ст.Караджа"]
+ ["ПМГТ Ст.Караджа","pmgt-st-karadzha","сп. ПМГТ/ Ст.Караджа","сп. ПМГТ/ Ст.Караджа"],
+ ["ЦДГ Мики Маус","cdg-miki-maus","","сп. ЦДГ Мики Маус"],
+ ["Катюша","katyusha","сп. Катюша",""],
+ ["Пазар Младост","pazar-mladost","","сп. Пазар Младост"]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)||n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
