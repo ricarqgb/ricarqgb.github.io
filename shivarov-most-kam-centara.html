@@ -27,7 +27,7 @@ function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
 function fmt(d){const m=Math.max(0,Math.round(d));if(m>60){const h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')}return m+' мин'}
 function render(){
  const now=new Date();const cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
- document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.<br>'+((now.getDay()==0||now.getDay()==6)?'РАЗПИСАНИЕ: ПОЧИВНИ ДНИ':'РАЗПИСАНИЕ: РАБОТНИ ДНИ');
+ document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.<br>'+((now.getDay()==0||now.getDay()==6)?'РАЗПИСАНИЕ : <span style="color:#fff59d">ПОЧИВНИ ДНИ</span>':'РАЗПИСАНИЕ : <span style="color:#fff59d">РАБОТНИ ДНИ</span>');
  const weekend=(now.getDay()==0||now.getDay()==6);
  const data=weekend?dataWeekend:dataWeekday;
  let rows=[];
