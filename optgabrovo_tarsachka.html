@@ -34,7 +34,8 @@ const stops=[
  ["Зелена ливада","zelena-livada","ОПТ Габрово, сп. Зелена ливада","ОПТ Габрово, сп. Зелена ливада"],
  ["КАТ","kat","ОПТ Габрово, сп. КАТ","ОПТ Габрово, сп. КАТ"],
  ["Крушата","krushata","ОПТ Габрово, сп. Крушата","ОПТ Габрово, сп. Крушата"],
- ["Юрий Венелин","yuriy-venelin","ОПТ Габрово, сп. Юрий Венелин",""]
+ ["Юрий Венелин","yuriy-venelin","ОПТ Габрово, сп. Юрий Венелин",""],
+ ["ПМГТ Ст.Караджа","pmgt-st-karadzha","ОПТ Габрово, сп. ПМГТ/ Ст.Караджа","ОПТ Габрово, сп. ПМГТ/ Ст.Караджа"]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)||n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
