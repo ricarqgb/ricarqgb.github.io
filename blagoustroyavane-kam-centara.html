@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Спирка Благоустрояване — следващи автобуси по разписание</title>
 <style>body{font-family:Arial,sans-serif;background:#0b2a5b;color:#fff;margin:0;padding:16px}main{max-width:640px;margin:auto}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:26px;margin:28px 0 8px 54px}
-.sign{background:#fff;color:#0b2a5b;border-radius:16px;padding:10px 14px;text-align:center;font-weight:900;line-height:1.1;min-width:92px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:26px;margin:28px 0 8px;min-width:0}
+.sign{background:#fff;color:#0b2a5b;border-radius:16px;padding:10px 14px;text-align:center;font-weight:900;line-height:1.1;min-width:92px;flex:none;box-sizing:border-box}
 .sign .arr{font-size:42px;line-height:1}
-.lines{font-size:20px;font-weight:700;margin:0 0 8px 54px}
+.lines{font-size:20px;font-weight:700;margin:0 0 8px}
 .warn{background:#fff3cd;color:#664d03;border-radius:12px;padding:12px;font-weight:700;margin-top:18px}
 .row{background:#fff;color:#111;border-radius:16px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;gap:12px}
 .line{font-weight:900;font-size:20px}.min{font-weight:900;color:#0b5ed7;white-space:nowrap}small{color:#444}
@@ -13,23 +13,27 @@
 <div class="head"><h1>Спирка „Благоустрояване“ (Дядо Дянко)</h1><div class="sign"><div class="arr">⬇</div>ЦЕНТЪР</div></div>
 <p class="lines">Линии: 2, 6, 8, 11</p>
 <p class="warn">⚠️ По каченото разписание, НЕ на живо. Може да има промени. Излезте няколко минути по-рано.</p>
-<p id="now"></p>
+<p id="now" style="font-weight:900"></p>
 <p>Следваща спирка: Парк Маркотея</p>
 <div id="list"></div>
-<p><small>Разписание: обикновен делник. Часовете за междинни спирки са приблизителни.</small></p>
 <p class="source">Източник: Общински пътнически транспорт — Габрово, www.optgabrovo.eu</p>
 </main>
 <script>
 const STOP = "Благоустрояване";
 const DELAY = 0;
-const data = [["11", "към Войново", "04:31 07:26 12:53 21:35"], ["6", "към Русевци", "05:11 05:56 06:36 07:11 07:56 08:36 09:18 10:58 12:11 13:36 14:33 14:56 16:13 16:51 17:16 17:56 18:06 18:56 19:56 21:43 22:55"], ["2", "към Подем", "06:11 06:51 07:33 08:11 15:33 16:36 17:33 18:13 19:13 20:53 22:13"], ["8", "към Автогарата", "09:56 11:56"]];
+const dataWeekday = [["11", "към Войново", "04:31 07:26 12:53 21:35"], ["6", "към Русевци", "05:11 05:56 06:36 07:11 07:56 08:36 09:18 10:58 12:11 13:36 14:33 14:56 16:13 16:51 17:16 17:56 18:06 18:56 19:56 21:43 22:55"], ["2", "към Подем", "06:11 06:51 07:33 08:11 15:33 16:36 17:33 18:13 19:13 20:53 22:13"], ["8", "към Автогарата", "09:56 11:56"]];
+const dataWeekend = [["6", "към Русевци", "04:08 06:53 08:13 08:53 10:13 11:33 12:53 14:13 15:33 16:53 18:13 19:33 20:53 22:13"], ["6", "към Русевци", "10:53", 0, "sat"]];
 function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
 function fmt(d){const m=Math.max(0,Math.round(d));if(m>60){const h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')}return m+' мин'}
 function render(){
  const now=new Date();const cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
- document.getElementById('now').textContent='Сега е '+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.';
+ document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.<br>'+((now.getDay()==0||now.getDay()==6)?'ПОЧИВНИ ДНИ':'РАБОТНИ ДНИ');
+ const weekend=(now.getDay()==0||now.getDay()==6);
+ const data=weekend?dataWeekend:dataWeekday;
  let rows=[];
- for(const [line,dir,times,edelay] of data){
+ for(const [line,dir,times,edelay,tag] of data){
+   if(tag=='sat'&&now.getDay()!=6) continue;
+   if(tag=='sun'&&now.getDay()!=0) continue;
    for(const t of times.split(' ')){
      const d=mins(t)-cur+DELAY+(edelay||0);
      if(d>=-0.5) rows.push({line,dir,t,d});
