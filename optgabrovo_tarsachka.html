@@ -56,9 +56,9 @@ const stops=[
  ["Благоустрояване магазин Невен Дядо Дянко","blagoustroyavane","спирка Благоустрояване","спирка Благоустрояване (до магазин Невен, кв.Дядо Дянко)"]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
- const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)).sort((a,b)=>(a[0].toLowerCase()==q?0:1)-(b[0].toLowerCase()==q?0:1)).slice(0,5):[];
+ const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)).sort((a,b)=>(a[0].toLowerCase()==q?0:1)-(b[0].toLowerCase()==q?0:1)):[];
  document.getElementById('results').innerHTML=found.map(([n,s,kam,sreshtu])=>
-  (kam?`<a href="${s=='racho-kovacha'?s+'-nadolu.html':s+'-kam-centara.html'}">${s=='racho-kovacha'?kam:kam+' -> Център'}</a>`:'')+(sreshtu?`<a href="${s=='racho-kovacha'?s+'-nagore.html':s+'-sreshtu-centara.html'}">${s=='racho-kovacha'?sreshtu:'Център -> '+sreshtu}</a>`:'')).join('')
+  (kam?`<a href="${s=='racho-kovacha'?s+'-nadolu.html':s+'-kam-centara.html'}">• ${s=='racho-kovacha'?kam:kam+' -> Център'}</a>`:'')+(sreshtu?`<a href="${s=='racho-kovacha'?s+'-nagore.html':s+'-sreshtu-centara.html'}">• ${s=='racho-kovacha'?sreshtu:'Център -> '+sreshtu}</a>`:'')).join('')
   ||(q?'<p>Няма такава спирка още.</p>':'')}
 render();
 </script></body></html>
