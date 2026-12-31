@@ -26,13 +26,13 @@ const stops=[
  ["Ябълка кв","yabalka","сп. кв. Ябълка",""],
  ["Русевци","rusevci","сп. Русевци",""],
  ["Трънито Трънето","tranito","сп. Трънито",""],
- ["Рачо Ковача","racho-kovacha","сп. Рачо Ковача","сп. Рачо Ковача"],
+ ["Рачо Ковача","racho-kovacha","От Рачо Ковача надолу","От Рачо Ковача нагоре"],
  ["Площад Възраждане пл","ploshtad-vazrazhdane","","сп. Площад Възраждане"]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
  document.getElementById('results').innerHTML=found.map(([n,s,kam,sreshtu])=>
-  (kam?`<a href="${s}-kam-centara.html">${kam} -> Център</a>`:'')+(sreshtu?`<a href="${s}-sreshtu-centara.html">Център -> ${sreshtu}</a>`:'')).join('')
+  (kam?`<a href="${s=='racho-kovacha'?s+'-nadolu.html':s+'-kam-centara.html'}">${s=='racho-kovacha'?kam:kam+' -> Център'}</a>`:'')+(sreshtu?`<a href="${s=='racho-kovacha'?s+'-nagore.html':s+'-sreshtu-centara.html'}">${s=='racho-kovacha'?sreshtu:'Център -> '+sreshtu}</a>`:'')).join('')
   ||(q?'<p>Няма такава спирка още.</p>':'')}
 render();
 </script></body></html>
