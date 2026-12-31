@@ -28,7 +28,8 @@ const stops=[
  ["Трънито Трънето","tranito","сп. Трънито",""],
  ["Рачо Ковача","racho-kovacha","От Рачо Ковача надолу","От Рачо Ковача нагоре"],
  ["Площад Възраждане пл","ploshtad-vazrazhdane","","сп. Площад Възраждане"],
- ["ЖП гара жп","zhp-gara","сп. ЖП гара","сп. ЖП гара"]
+ ["ЖП гара жп","zhp-gara","сп. ЖП гара","сп. ЖП гара"],
+ ["Колелото","koleloto","сп. Колелото","сп. Колелото"]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)||n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
