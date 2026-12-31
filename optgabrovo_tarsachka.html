@@ -29,7 +29,10 @@ const stops=[
  ["Рачо Ковача","racho-kovacha","От Рачо Ковача надолу","От Рачо Ковача нагоре"],
  ["Площад Възраждане пл","ploshtad-vazrazhdane","","сп. Площад Възраждане"],
  ["ЖП гара жп","zhp-gara","сп. ЖП гара","сп. ЖП гара"],
- ["Колелото","koleloto","сп. Колелото","сп. Колелото"]
+ ["Колелото","koleloto","сп. Колелото","сп. Колелото"],
+ ["Стадион Априлов","stadion-aprilov","сп. Стадион Априлов","сп. Стадион Априлов"],
+ ["Зелена ливада","zelena-livada","сп. Зелена ливада","сп. Зелена ливада"],
+ ["КАТ","kat","сп. КАТ","сп. КАТ"]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)||n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
