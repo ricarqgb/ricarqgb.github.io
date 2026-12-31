@@ -52,7 +52,7 @@ const stops=[
  ["ОУ Христо Ботев","ou-hristo-botev","спирка ОУ Христо Ботев","спирка ОУ Христо Ботев"]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
- const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)||n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
+ const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)).sort((a,b)=>(a[0].toLowerCase()==q?0:1)-(b[0].toLowerCase()==q?0:1)).slice(0,5):[];
  document.getElementById('results').innerHTML=found.map(([n,s,kam,sreshtu])=>
   (kam?`<a href="${s=='racho-kovacha'?s+'-nadolu.html':s+'-kam-centara.html'}">${s=='racho-kovacha'?kam:kam+' -> Център'}</a>`:'')+(sreshtu?`<a href="${s=='racho-kovacha'?s+'-nagore.html':s+'-sreshtu-centara.html'}">${s=='racho-kovacha'?sreshtu:'Център -> '+sreshtu}</a>`:'')).join('')
   ||(q?'<p>Няма такава спирка още.</p>':'')}
