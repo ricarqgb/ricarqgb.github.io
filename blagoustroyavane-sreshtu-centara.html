@@ -1,31 +1,43 @@
 <!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Спирка Благоустрояване — срещу центъра</title>
+<title>Спирка Благоустрояване — следващи автобуси по разписание</title>
 <style>body{font-family:Arial,sans-serif;background:#0b2a5b;color:#fff;margin:0;padding:16px}main{max-width:640px;margin:auto}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:26px;margin:28px 0 8px 54px}
 .sign{background:#fff;color:#0b2a5b;border-radius:16px;padding:10px 14px;text-align:center;font-weight:900;line-height:1.1;min-width:92px}
 .sign .arr{font-size:42px;line-height:1}
+.lines{font-size:20px;font-weight:700;margin:0 0 8px 54px}
 .warn{background:#fff3cd;color:#664d03;border-radius:12px;padding:12px;font-weight:700;margin-top:18px}
 .row{background:#fff;color:#111;border-radius:16px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;gap:12px}
 .line{font-weight:900;font-size:20px}.min{font-weight:900;color:#0b5ed7;white-space:nowrap}small{color:#444}
-.source{background:#fff3cd;color:#664d03;padding:12px;margin-top:18px}</style></head>
+.source{background:#fff3cd;color:#664d03;border-radius:0;padding:12px;margin-top:18px}</style></head>
 <body><main>
-<div class="head"><h1>Спирка „Благоустрояване“</h1><div class="sign"><div class="arr">⬆</div>ЦЕНТЪР</div></div>
+<div class="head"><h1>Спирка „Дядо Дянко“</h1><div class="sign"><div class="arr">⬆</div>ЦЕНТЪР</div></div>
+<p class="lines">Линии: 2, 6, 8, 11</p>
 <p class="warn">⚠️ По каченото разписание, НЕ на живо. Може да има промени. Излезте няколко минути по-рано.</p>
-<p id="now"></p><div id="list"></div>
-<p><small>Часовете са за 31 декември — специално празнично разписание с по-ранни последни курсове. Част от часовете са приблизителни.</small></p>
-<div class="source">Източник: Общински пътнически транспорт — Габрово<br>www.optgabrovo.eu</div>
+<p id="now"></p>
+<p>Следваща спирка: Печатница</p>
+<div id="list"></div>
+<p><small>Разписание: обикновен делник. Часовете за междинни спирки са приблизителни.</small></p>
+<p class="source">Източник: Общински пътнически транспорт — Габрово, www.optgabrovo.eu</p>
 </main>
 <script>
-const data=[["6", "към Лютаци", "04:04 08:37 10:17 13:54 15:37"], ["6", "към Дзалли", "04:30"], ["6", "към Недевци", "04:45 05:22 05:55 06:37 07:02 07:17 07:57 11:37 12:17 12:57 14:17 16:08 16:37 17:24 17:27 18:18"], ["11", "към Хаджицонев мост", "05:25 07:15"], ["2", "към Лютаци", "05:34 06:14 06:56 07:34 14:54 16:56 17:36 18:36"], ["8", "към Недевци", "09:22 11:16 15:56"]];
+const STOP = "Благоустрояване";
+const DELAY = 0;
+const data = [["6", "към Лютаци", "08:37 10:17 15:37 20:57"], ["6", "към Лютаци", "04:04 13:54"], ["6", "към Дзалли", "04:30"], ["6", "към Недевци", "04:45 05:55 06:37 07:02 07:17 07:57 11:37 12:17 12:57 14:17 16:37 18:18 19:17 21:17"], ["6", "към Недевци", "05:22 16:08 17:24 17:27 22:26"], ["11", "към Хаджицонев мост", "05:25 07:15 22:30"], ["2", "към Лютаци", "05:34 06:14 06:56 07:34 14:54 16:56 17:36 18:36 21:44"], ["8", "към Недевци", "09:22 11:16 15:56 19:56 20:26"]];
 function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
+function fmt(d){const m=Math.max(0,Math.round(d));if(m>60){const h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')}return m+' мин'}
 function render(){
- const now=new Date();const cur=now.getHours()*60+now.getMinutes();
+ const now=new Date();const cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
  document.getElementById('now').textContent='Сега е '+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.';
  let rows=[];
- for(const [line,dir,times] of data){for(const t of times.split(' ')){const d=mins(t)-cur;if(d>=0)rows.push({line,dir,t,d});}}
+ for(const [line,dir,times,edelay] of data){
+   for(const t of times.split(' ')){
+     const d=mins(t)-cur+DELAY+(edelay||0);
+     if(d>=-0.5) rows.push({line,dir,t,d});
+   }
+ }
  rows.sort((a,b)=>a.d-b.d);
- document.getElementById('list').innerHTML=rows.length?rows.slice(0,20).map(r=>
-  `<div class="row"><div><span class="line">${r.line}</span> ${r.dir}<br><small>Очаквано на „Благоустрояване“ около ${r.t}</small></div><div class="min">след около ${r.d} мин</div></div>`).join('')
+ document.getElementById('list').innerHTML=rows.length?rows.slice(0,30).map(r=>
+  `<div class="row"><div><span class="line">${r.line}</span> ${r.dir}<br><small>Очаквано на „${STOP}“ около ${r.t}</small></div><div class="min">след около ${fmt(r.d)}</div></div>`).join('')
   :'<div class="row">Днес вече няма автобуси по разписание от тази спирка.</div>';
 }
 render();setInterval(render,30000);
