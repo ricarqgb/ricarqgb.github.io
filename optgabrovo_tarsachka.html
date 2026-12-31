@@ -40,7 +40,11 @@ const stops=[
  ["Катюша","katyusha","спирка Катюша",""],
  ["Пазар Младост","pazar-mladost","","спирка Пазар Младост"],
  ["Свищовска","svishtovska","спирка Свищовска","спирка Свищовска"],
- ["Сухата чешма","suhata-cheshma","","спирка Сухата чешма"]
+ ["Сухата чешма","suhata-cheshma","","спирка Сухата чешма"],
+ ["Майчина грижа","maychina-grizha","","спирка Майчина грижа"],
+ ["Местни данъци и такси ОББ","mestni-danaci-i-taksi-obb","","спирка Местни данъци и такси (ОББ)"],
+ ["Стадион Христо Ботев","stadion-hristo-botev","","спирка Стадион Христо Ботев"],
+ ["Текстилмаш Бойлера","tekstilmash-boylera","спирка Текстилмаш (Бойлера)",""]
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)||n.toLowerCase().split(' ').some(w=>w.startsWith(q))).slice(0,1):[];
