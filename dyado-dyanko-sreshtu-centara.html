@@ -6,7 +6,7 @@
 .sign .arr{font-size:42px;line-height:1}
 .lines{font-size:20px;font-weight:700;margin:0 0 8px}
 .warn{background:#fff3cd;color:#664d03;border-radius:12px;padding:12px;font-weight:700;margin-top:18px}
-.row{background:#fff;color:#111;border-radius:16px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;gap:12px}
+.row{background:#fff;color:#111;border-radius:16px;padding:10px 14px;margin:8px 0;line-height:1.25;display:flex;justify-content:space-between;gap:12px}
 .line{font-weight:900;font-size:20px}.min{font-weight:900;color:#0b5ed7;white-space:nowrap}small{color:#444}
 .source{background:#fff3cd;color:#664d03;border-radius:0;padding:12px;margin-top:18px}</style></head>
 <body><main>
@@ -21,8 +21,8 @@
 <script>
 const STOP = "Благоустрояване";
 const DELAY = 0;
-const dataWeekday = [["6", "към Лютаци", "08:37 10:17 15:37 20:57"], ["6", "към Лютаци", "04:04 13:54"], ["6", "към Дзалли", "04:30"], ["6", "към Недевци", "04:45 05:55 06:37 07:02 07:17 07:57 11:37 12:17 12:57 14:17 16:37 18:18 19:17 21:17"], ["6", "към Недевци", "05:22 16:08 17:24 17:27 22:26"], ["11", "към Хаджицонев мост", "05:25 07:15 22:30"], ["2", "към Лютаци", "05:34 06:14 06:56 07:34 14:54 16:56 17:36 18:36 21:44"], ["8", "към Недевци", "09:22 11:16 15:56 19:56 20:26"]];
-const dataWeekend = [["6", "към Лютаци", "03:44"], ["6", "към Лютаци", "04:51"], ["6", "към Лютаци", "06:17 07:37 08:17 09:37 10:57 12:17 13:37 14:57 16:17 17:37 18:57 20:17 21:37"], ["6", "към Лютаци", "10:17", 0, "sat"]];
+const dataWeekday = [["6", "към Лютаци", "08:37 10:17 15:37 20:57", 0, null, [["Русевци", "08:20"], ["Русевци", "10:00"], ["Русевци", "15:20"], ["Русевци", "20:40"]]], ["6", "към Лютаци", "04:04 13:54", 0, null, [["Депо", "03:50"], ["Войново", "13:40"]]], ["6", "към Дзалли", "04:30", 0, null, [["Недевци", "04:20"]]], ["6", "към Недевци", "04:45 05:55 06:37 07:02 07:17 07:57 11:37 12:17 12:57 14:17 16:37 18:18 19:17 21:17", 0, null, [["Русевци", "04:30"], ["Русевци", "05:40"], ["Русевци", "06:20"], ["Русевци", "06:45"], ["Русевци", "07:00"], ["Русевци", "07:40"], ["Русевци", "11:20"], ["Русевци", "12:00"], ["Русевци", "12:40"], ["Русевци", "14:00"], ["Русевци", "16:20"], ["Русевци", "18:00"], ["Русевци", "19:00"], ["Русевци", "21:00"]]], ["6", "към Недевци", "05:22 16:08 17:24 17:27 22:26", 0, null, [["Дзалли", "05:10"], ["Депо", "15:50"], ["Техномат", "17:05"], ["Дзалли", "17:15"], ["Дзалли", "22:15"]]], ["11", "към Хаджицонев мост", "05:25 07:15 22:30", 0, null, [["Войново", "05:10"], ["Войново", "07:00"], ["Войново", "22:15"]]], ["2", "към Лютаци", "05:34 06:14 06:56 07:34 14:54 16:56 17:36 18:36 21:44", 0, null, [["Подем", "05:22"], ["Подем", "06:02"], ["Подем", "06:42"], ["Подем", "07:22"], ["Подем", "14:40"], ["Подем", "16:42"], ["Подем", "17:22"], ["Подем", "18:22"], ["Подем", "21:30"]]], ["8", "към Недевци", "09:22 11:16 15:56 19:56 20:26", 0, null, [["Депо", "09:05"], ["Автогара", "11:05"], ["Автогара", "15:45"], ["Автогара", "19:45"], ["Автогара", "20:15"]]]];
+const dataWeekend = [["6", "към Лютаци", "03:44", 0, null, [["Депо", "03:30"]]], ["6", "към Лютаци", "04:51", 0, null, [["Русевци", "04:35"]]], ["6", "към Лютаци", "06:17 07:37 08:17 09:37 10:57 12:17 13:37 14:57 16:17 17:37 18:57 20:17 21:37", 0, null, [["Русевци", "06:00"], ["Русевци", "07:20"], ["Русевци", "08:00"], ["Русевци", "09:20"], ["Русевци", "10:40"], ["Русевци", "12:00"], ["Русевци", "13:20"], ["Русевци", "14:40"], ["Русевци", "16:00"], ["Русевци", "17:20"], ["Русевци", "18:40"], ["Русевци", "20:00"], ["Русевци", "21:20"]]], ["6", "към Лютаци", "10:17", 0, "sat", [["Русевци", "10:00"]]]];
 function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
 function fmt(d){const m=Math.max(0,Math.round(d));if(m>60){const h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')}return m+' мин'}
 function render(){
@@ -31,17 +31,17 @@ function render(){
  const weekend=(now.getDay()==0||now.getDay()==6);
  const data=weekend?dataWeekend:dataWeekday;
  let rows=[];
- for(const [line,dir,times,edelay,tag] of data){
+ for(const [line,dir,times,edelay,tag,deps] of data){
    if(tag=='sat'&&now.getDay()!=6) continue;
    if(tag=='sun'&&now.getDay()!=0) continue;
-   for(const t of times.split(' ')){
+   times.split(' ').forEach((t,i)=>{
      const d=mins(t)-cur+DELAY+(edelay||0);
-     if(d>=-0.5) rows.push({line,dir,t,d});
-   }
+     if(d>=-0.5) rows.push({line,dir,t,d,dep:deps?deps[i]:null});
+   });
  }
  rows.sort((a,b)=>a.d-b.d);
  document.getElementById('list').innerHTML=rows.length?rows.slice(0,30).map(r=>
-  `<div class="row"><div><span class="line">${r.line}</span> ${r.dir}<br><small>Очаквано на „${STOP}“ около ${r.t}</small></div><div class="min">след около ${fmt(r.d)}</div></div>`).join('')
+  `<div class="row"><div><span class="line">${r.line}</span> ${r.dir}${r.dep?`<br><small>Тръгва от ${r.dep[0]} в ${r.dep[1]} часа</small>`:''}<br><small>Очаквано в ${r.t} часа</small></div><div class="min">след около ${fmt(r.d)}</div></div>`).join('')
   :'<div class="row">Днес вече няма автобуси по разписание от тази спирка.</div>';
 }
 render();setInterval(render,30000);
