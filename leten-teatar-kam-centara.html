@@ -15,6 +15,7 @@
 <p class="lines">Линии: 3, 13</p>
 <p class="warn">⚠️ По каченото разписание, НЕ на живо. Може да има промени. Излезте няколко минути по-рано.</p>
 <p id="now" style="font-weight:900"></p>
+<div style="text-align:center;margin:14px 0"><button id="manualBtn" onclick="toggleManual()" style="border:3px solid #fff;outline:2px solid #333;border-radius:12px;width:150px;height:26px;background:radial-gradient(ellipse at 35% 30%,#81c784,#2e7d32 70%);color:#fff;font-size:10px;font-weight:900;cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,.4)">РАБОТНИ / ПОЧИВНИ</button></div>
 <p>Следваща спирка -> Любовна чешма</p>
 
 <div id="list"></div>
@@ -24,15 +25,17 @@
 const STOP = "Летен театър (Стария Кореком)";
 const DELAY = 0;
 const dataWeekday = [["3", "към Колелото", "04:39 05:49 11:19 15:09 17:34", 0, null, [["Гачевци", "04:15"], ["Гачевци", "05:25"], ["Гачевци", "10:55"], ["Гачевци", "14:45"], ["Гачевци", "17:10"]]], ["13", "към Златари", "06:36 07:06 08:16 09:36 12:46 14:01 15:46 18:01 19:26 21:01 22:56", 0, null, [["Трънито", "06:20"], ["Трънито", "06:50"], ["Трънито", "08:00"], ["Трънито", "09:20"], ["Трънито", "12:30"], ["Трънито", "13:45"], ["Трънито", "15:30"], ["Трънито", "17:45"], ["Трънито", "19:10"], ["Трънито", "20:45"], ["Трънито", "22:40"]]]];
-const dataWeekend = [];
+const dataWeekend = [["13", "към Златари", "07:06 08:26 09:56 11:31 13:01 14:46 16:16 17:46 19:26 20:56", 0, null, [["Трънито", "06:50"], ["Трънито", "08:10"], ["Трънито", "09:40"], ["Трънито", "11:15"], ["Трънито", "12:45"], ["Трънито", "14:30"], ["Трънито", "16:00"], ["Трънито", "17:30"], ["Трънито", "19:10"], ["Трънито", "20:40"]]]];
 function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
 function fmt(d){const m=Math.max(0,Math.round(d));if(m>60){const h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')}return m+' мин'}
 let manualWeekend=null;
-function toggleManual(){const now=new Date();const auto=(now.getDay()==0||now.getDay()==6);manualWeekend=(manualWeekend===null?!auto:!manualWeekend);render();}
+function isHoliday(d){const m=d.getMonth()+1,day=d.getDate();const fixed=['1-1','3-3','5-1','5-6','5-24','9-6','9-22','12-24','12-25','12-26'];if(fixed.includes(m+'-'+day))return true;const y=d.getFullYear();const easter={2027:'5-2',2028:'4-16',2029:'4-8',2030:'4-28'}[y];if(!easter)return false;const[em,ed]=easter.split('-').map(Number);const e=new Date(y,em-1,ed);const diff=Math.round((new Date(y,m-1,day)-e)/86400000);return diff>=-2&&diff<=1;}
+function autoWeekend(d){return d.getDay()==0||d.getDay()==6||isHoliday(d);}
+function toggleManual(){const now=new Date();const auto=autoWeekend(now);manualWeekend=(manualWeekend===null?!auto:null);render();}
 function render(){
  const now=new Date();const cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
- document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.<br>'+(((manualWeekend===null?(now.getDay()==0||now.getDay()==6):manualWeekend))?'РАЗПИСАНИЕ : <span style="color:#fff59d">ПОЧИВНИ ДНИ</span>':'РАЗПИСАНИЕ : <span style="color:#fff59d">РАБОТНИ ДНИ</span>');
- const weekend=(manualWeekend===null?(now.getDay()==0||now.getDay()==6):manualWeekend);const mb=document.getElementById('manualBtn');if(mb){mb.textContent='РАБОТНИ / ПОЧИВНИ';mb.style.background=weekend?'radial-gradient(ellipse at 35% 30%,#ffd54f,#e65100 70%)':'radial-gradient(ellipse at 35% 30%,#7ec8ff,#1450a0 70%)';}
+ document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.'+(isHoliday(now)?'<br><span style="color:#4fc3f7">Празник</span>':'')+'<br>'+(((manualWeekend===null?autoWeekend(now):manualWeekend))?'РАЗПИСАНИЕ : <span style="color:#fff59d">ПОЧИВНИ ДНИ</span>':'РАЗПИСАНИЕ : <span style="color:#fff59d">РАБОТНИ ДНИ</span>');
+ const weekend=(manualWeekend===null?autoWeekend(now):manualWeekend);const mb=document.getElementById('manualBtn');if(mb){mb.textContent='РАБОТНИ / ПОЧИВНИ';mb.style.background=(manualWeekend!==null)?'radial-gradient(ellipse at 35% 30%,#ef5350,#b71c1c 70%)':'radial-gradient(ellipse at 35% 30%,#81c784,#2e7d32 70%)';}
  const data=weekend?dataWeekend:dataWeekday;
  let rows=[];
  for(const [line,dir,times,edelay,tag,deps] of data){
