@@ -62,6 +62,7 @@ const stops=[
  ["Чардафон Разклона","chardafon","спирка Чардафон /Разклона/","спирка Чардафон /Разклона/"],
  ["МБАЛ Тота Венкова Болница","mbal-tota-venkova","спирка МБАЛ Тота Венкова","спирка МБАЛ Тота Венкова"],
  ["Технически Университет Интеграла","tehnicheski-universitet-integrala","спирка Технически Университет – Интеграла","спирка Технически Университет – Интеграла"],
+ ["Пазар Младост разклона Лазурна","pazar-mladost-razklona","спирка Пазар Младост / разклона (ул. Лазурна)","спирка Пазар Младост / разклона (ул. Лазурна)"],
 ];
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)).sort((a,b)=>(a[0].toLowerCase()==q?0:1)-(b[0].toLowerCase()==q?0:1)):[];
