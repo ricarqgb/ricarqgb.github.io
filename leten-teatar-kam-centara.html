@@ -27,10 +27,12 @@ const dataWeekday = [["3", "към Колелото", "04:39 05:49 11:19 15:09 1
 const dataWeekend = [];
 function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
 function fmt(d){const m=Math.max(0,Math.round(d));if(m>60){const h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')}return m+' мин'}
+let manualWeekend=null;
+function toggleManual(){const now=new Date();const auto=(now.getDay()==0||now.getDay()==6);manualWeekend=(manualWeekend===null?!auto:!manualWeekend);render();}
 function render(){
  const now=new Date();const cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
- document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.<br>'+((now.getDay()==0||now.getDay()==6)?'РАЗПИСАНИЕ : <span style="color:#fff59d">ПОЧИВНИ ДНИ</span>':'РАЗПИСАНИЕ : <span style="color:#fff59d">РАБОТНИ ДНИ</span>');
- const weekend=(now.getDay()==0||now.getDay()==6);
+ document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.<br>'+(((manualWeekend===null?(now.getDay()==0||now.getDay()==6):manualWeekend))?'РАЗПИСАНИЕ : <span style="color:#fff59d">ПОЧИВНИ ДНИ</span>':'РАЗПИСАНИЕ : <span style="color:#fff59d">РАБОТНИ ДНИ</span>');
+ const weekend=(manualWeekend===null?(now.getDay()==0||now.getDay()==6):manualWeekend);const mb=document.getElementById('manualBtn');if(mb){mb.textContent='РАБОТНИ / ПОЧИВНИ';mb.style.background=weekend?'radial-gradient(ellipse at 35% 30%,#ffd54f,#e65100 70%)':'radial-gradient(ellipse at 35% 30%,#7ec8ff,#1450a0 70%)';}
  const data=weekend?dataWeekend:dataWeekday;
  let rows=[];
  for(const [line,dir,times,edelay,tag,deps] of data){
