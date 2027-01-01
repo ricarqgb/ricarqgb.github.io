@@ -2,7 +2,7 @@
 <title>ОПТ Габрово, сп. Шиваров мост (Супермаркет Алекс) — следващи автобуси по разписание</title>
 <style>body{font-family:Arial,sans-serif;background:#0b2a5b;color:#fff;margin:0;padding:16px}main{max-width:640px;margin:auto}
 .head{display:flex;justify-content:space-between;align-items:center;gap:4px}h1{font-size:16px;overflow-wrap:anywhere;overflow:hidden;margin:28px 0 8px;min-width:0}
-.sign{margin:0 auto;background:#fff;color:#0b2a5b;border-radius:0;padding:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.1;width:80px;height:100px;flex:none;box-sizing:border-box}
+.sign{margin:0 auto;background:#fff;color:#000;border-radius:0;padding:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.1;width:80px;height:100px;flex:none;box-sizing:border-box}
 .sign .arr{font-size:32px;line-height:1}
 .lines{font-size:20px;font-weight:700;margin:0 0 8px}
 .warn{background:#fff3cd;color:#664d03;border-radius:12px;padding:12px;font-weight:700;margin-top:18px}
@@ -15,7 +15,9 @@
 <p class="lines">Линии: 1, 5, 7, 10, 11, 14, 24, 31, 33, 34</p>
 <p class="warn">⚠️ По каченото разписание, НЕ на живо. Може да има промени. Излезте няколко минути по-рано.</p>
 <p id="now" style="font-weight:900"></p>
+<div style="text-align:center;margin:14px 0"><button id="manualBtn" onclick="toggleManual()" style="border:3px solid #fff;outline:2px solid #333;border-radius:12px;width:150px;height:26px;background:radial-gradient(ellipse at 35% 30%,#81c784,#2e7d32 70%);color:#fff;font-size:10px;font-weight:900;cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,.4)">РАБОТНИ / ПОЧИВНИ</button></div>
 <p>Следваща спирка -> Текстилмаш</p>
+
 <div id="list"></div>
 <p class="source">Източници:<br><i>Общински пътнически транспорт — Габрово</i>, <a href="http://www.optgabrovo.eu/">http://www.optgabrovo.eu/</a><br><a href="https://www.gabrovo.bg/bg/page/75">https://www.gabrovo.bg/bg/page/75</a></p>
 </main>
@@ -26,10 +28,14 @@ const dataWeekday = [["1", "към Русевци", "05:08 06:18 07:01 07:41 08:
 const dataWeekend = [["1", "към Русевци", "07:11 11:51 15:41 17:21", 0, null, [["Етъра", "07:00"], ["Етъра", "11:40"], ["Етъра", "15:30"], ["Етъра", "17:10"]]], ["1", "към Русевци", "21:11", 0, null, [["РЕМО", "21:00"]]], ["1", "към Русевци", "22:18", 0, null, [["Етъра", "22:10"]]], ["1", "към Депо", "04:18 05:28", 0, null, [["Етъра", "04:10"], ["Етъра", "05:20"]]], ["7", "към Колелото", "07:22 09:22 14:02 15:52 18:02 20:22", 0, null, [["Ябълка", "07:00"], ["Ябълка", "09:00"], ["Ябълка", "13:40"], ["Ябълка", "15:30"], ["Ябълка", "17:40"], ["Ябълка", "20:00"]]], ["7", "към Колелото", "21:58", 0, null, [["Ябълка", "21:40"]]], ["10", "към Русевци", "08:37 10:37 13:17 14:37 19:17", 0, null, [["Еловица", "08:20"], ["Еловица", "10:20"], ["Еловица", "13:00"], ["Еловица", "14:20"], ["Еловица", "19:00"]]], ["31", "към Русевци", "06:35 08:10 09:05 10:10 10:50 11:30 12:10 13:30 14:10 14:50 15:30 16:10 16:50 19:30 20:10 20:50 21:30", 0, null, [["Инструмент", "06:30"], ["Инструмент", "08:05"], ["Инструмент", "09:00"], ["Инструмент", "10:05"], ["Инструмент", "10:45"], ["Инструмент", "11:25"], ["Инструмент", "12:05"], ["Инструмент", "13:25"], ["Инструмент", "14:05"], ["Инструмент", "14:45"], ["Инструмент", "15:25"], ["Инструмент", "16:05"], ["Инструмент", "16:45"], ["Инструмент", "19:25"], ["Инструмент", "20:05"], ["Инструмент", "20:45"], ["Инструмент", "21:25"]]], ["31", "към Русевци", "07:00 17:30 18:10", 0, "sat", [["Инструмент", "06:55"], ["Инструмент", "17:25"], ["Инструмент", "18:05"]]], ["31", "към Русевци", "12:50 18:50", 0, "sun", [["Инструмент", "12:45"], ["Инструмент", "18:45"]]]];
 function mins(t){const[a,b]=t.split(':').map(Number);return a*60+b}
 function fmt(d){const m=Math.max(0,Math.round(d));if(m>60){const h=Math.floor(m/60),r=m%60;return h+' ч'+(r?' '+r+' мин':'')}return m+' мин'}
+let manualWeekend=null;
+function isHoliday(d){const m=d.getMonth()+1,day=d.getDate();const fixed=['1-1','3-3','5-1','5-6','5-24','9-6','9-22','12-24','12-25','12-26'];if(fixed.includes(m+'-'+day))return true;const y=d.getFullYear();const easter={2027:'5-2',2028:'4-16',2029:'4-8',2030:'4-28'}[y];if(!easter)return false;const[em,ed]=easter.split('-').map(Number);const e=new Date(y,em-1,ed);const diff=Math.round((new Date(y,m-1,day)-e)/86400000);return diff>=-2&&diff<=1;}
+function autoWeekend(d){return d.getDay()==0||d.getDay()==6||isHoliday(d);}
+function toggleManual(){const now=new Date();const auto=autoWeekend(now);manualWeekend=(manualWeekend===null?!auto:null);render();}
 function render(){
  const now=new Date();const cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
- document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.<br>'+((now.getDay()==0||now.getDay()==6)?'РАЗПИСАНИЕ : <span style="color:#fff59d">ПОЧИВНИ ДНИ</span>':'РАЗПИСАНИЕ : <span style="color:#fff59d">РАБОТНИ ДНИ</span>');
- const weekend=(now.getDay()==0||now.getDay()==6);
+ document.getElementById('now').innerHTML='Сега е: '+now.toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'})+', '+now.toLocaleDateString('bg-BG',{weekday:'long'})+'<br>'+now.toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'})+' ч.'+(isHoliday(now)?'<br><span style="color:#4fc3f7">Празник</span>':'')+'<br>'+(((manualWeekend===null?autoWeekend(now):manualWeekend))?'РАЗПИСАНИЕ : <span style="color:#fff59d">ПОЧИВНИ ДНИ</span>':'РАЗПИСАНИЕ : <span style="color:#fff59d">РАБОТНИ ДНИ</span>');
+ const weekend=(manualWeekend===null?autoWeekend(now):manualWeekend);const mb=document.getElementById('manualBtn');if(mb){mb.textContent='РАБОТНИ / ПОЧИВНИ';mb.style.background=(manualWeekend!==null)?'radial-gradient(ellipse at 35% 30%,#ef5350,#b71c1c 70%)':'radial-gradient(ellipse at 35% 30%,#81c784,#2e7d32 70%)';}
  const data=weekend?dataWeekend:dataWeekday;
  let rows=[];
  for(const [line,dir,times,edelay,tag,deps] of data){
