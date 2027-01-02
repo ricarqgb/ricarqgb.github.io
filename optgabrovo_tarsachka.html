@@ -56,7 +56,7 @@ const stops=[
  ["Благоустрояване магазин Невен Дядо Дянко","blagoustroyavane","спирка Благоустрояване","спирка Благоустрояване (до магазин Невен, кв.Дядо Дянко)"],
  ["ПГМТ Брянска Механо","pgmt-bryanska","спирка ПГМТ Брянска (Механо долу)",""],
  ["Любовна чешма","lyubovna-cheshma","спирка Любовна чешма","спирка Любовна чешма"],
- ["Летен театър Кореком","leten-teatar","спирка Летен театър (Стария Кореком)","спирка Летен театър (Стария Кореком)"],
+ ["Летен театър Кореком","leten-teatar","От Летен театър надолу","От Летен театър нагоре"],
  ["кв Борово","kv-borovo","спирка кв. Борово","спирка кв. Борово"],
  ["Дом на Хумора сатирата","dom-na-humora","","спирка Дом на Хумора"],
  ["Чардафон Разклона","chardafon","спирка Чардафон /Разклона/","спирка Чардафон /Разклона/"],
@@ -95,7 +95,7 @@ const stops=[
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)).sort((a,b)=>(a[0].toLowerCase()==q?0:1)-(b[0].toLowerCase()==q?0:1)):[];
  document.getElementById('results').innerHTML=found.map(([n,s,kam,sreshtu])=>
-  (kam?`<a href="${s=='racho-kovacha'?s+'-nadolu.html':s+'-kam-centara.html'}">• ${s=='racho-kovacha'?kam:kam+' -> Център'}</a>`:'')+(sreshtu?`<a href="${s=='racho-kovacha'?s+'-nagore.html':s+'-sreshtu-centara.html'}">• ${s=='racho-kovacha'?sreshtu:'Център -> '+sreshtu}</a>`:'')).join('')
+  (kam?`<a href="${(s=='racho-kovacha'||s=='leten-teatar')?s+'-nadolu.html':s+'-kam-centara.html'}">• ${(s=='racho-kovacha'||s=='leten-teatar')?kam:kam+' -> Център'}</a>`:'')+(sreshtu?`<a href="${(s=='racho-kovacha'||s=='leten-teatar')?s+'-nagore.html':s+'-sreshtu-centara.html'}">• ${(s=='racho-kovacha'||s=='leten-teatar')?sreshtu:'Център -> '+sreshtu}</a>`:'')).join('')
   ||(q?'<p>Няма такава спирка още.</p>':'')}
 render();
 </script></body></html>
