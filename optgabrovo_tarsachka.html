@@ -26,7 +26,7 @@ const stops=[
  ["Русевци","rusevci","спирка Русевци",""],
  ["Трънито Трънето","tranito","спирка Трънито",""],
  ["Рачо Ковача","racho-kovacha","От Рачо Ковача надолу","От Рачо Ковача нагоре"],
- ["Площад Възраждане пл Шадраваните Шдравани","ploshtad-vazrazhdane","","спирка пл.„Възраждане“ ( Шадраваните)"],
+ ["Площад Възраждане пл Шадраваните Шдравани","ploshtad-vazrazhdane","","От пл.„Възраждане“ ( Шадраваните) нагоре"],
  ["ЖП гара жп","zhp-gara","спирка ЖП гара","спирка ЖП гара"],
  ["Колело Колелото Белорусия","koleloto","спирка Колело (Старото колело на пл. Белорусия)","спирка Колело"],
  ["Стадион Априлов","stadion-aprilov","спирка Стадион Априлов","спирка Стадион Априлов"],
@@ -95,7 +95,7 @@ const stops=[
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();
  const found=q?stops.filter(([n])=>n.toLowerCase().includes(q)).sort((a,b)=>(a[0].toLowerCase()==q?0:1)-(b[0].toLowerCase()==q?0:1)):[];
  document.getElementById('results').innerHTML=found.map(([n,s,kam,sreshtu])=>
-  (kam?`<a href="${(s=='racho-kovacha'||s=='leten-teatar')?s+'-nadolu.html':s+'-kam-centara.html'}">• ${(s=='racho-kovacha'||s=='leten-teatar')?kam:kam+' -> Център'}</a>`:'')+(sreshtu?`<a href="${(s=='racho-kovacha'||s=='leten-teatar')?s+'-nagore.html':s+'-sreshtu-centara.html'}">• ${(s=='racho-kovacha'||s=='leten-teatar')?sreshtu:'Център -> '+sreshtu}</a>`:'')).join('')
+  (kam?`<a href="${(s=='racho-kovacha'||s=='leten-teatar'||s=='ploshtad-vazrazhdane')?s+'-nadolu.html':s+'-kam-centara.html'}">• ${(s=='racho-kovacha'||s=='leten-teatar'||s=='ploshtad-vazrazhdane')?kam:kam+' -> Център'}</a>`:'')+(sreshtu?`<a href="${(s=='racho-kovacha'||s=='leten-teatar'||s=='ploshtad-vazrazhdane')?s+'-nagore.html':s+'-sreshtu-centara.html'}">• ${(s=='racho-kovacha'||s=='leten-teatar'||s=='ploshtad-vazrazhdane')?sreshtu:'Център -> '+sreshtu}</a>`:'')).join('')
   ||(q?'<p>Няма такава спирка още.</p>':'')}
 render();
 </script></body></html>
